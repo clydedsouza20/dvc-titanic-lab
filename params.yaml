@@ -1,0 +1,25 @@
+base:
+  random_state: 42
+  log_level: INFO
+
+data_load:
+  raw_data_path: "data/raw/titanic.csv"
+
+preprocess:
+  train_path: "data/processed/train.csv"
+  test_path: "data/processed/test.csv"
+  test_size: 0.2
+  target_column: "Survived"
+
+train:
+  model_type: "random_forest"   # options: "random_forest" or "logistic_regression"
+  model_path: "models/model.pkl"
+  rf_n_estimators: 100
+  rf_max_depth: 8
+  lr_max_iter: 500
+  lr_C: 1.0
+
+evaluate:
+  metrics_path: "results/metrics.json"
+  confusion_matrix_path: "results/confusion_matrix.png"
+  roc_curve_path: "results/roc_curve.png"

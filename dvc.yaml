@@ -1,0 +1,51 @@
+stages:
+  data_load:
+    cmd: python src/data_load.py --config params.yaml
+    deps:
+      - src/data_load.py
+    params:
+      - base
+      - data_load
+    outs:
+      - data/raw/titanic.csv
+
+  preprocess:
+    cmd: python src/preprocess.py --config params.yaml
+    deps:
+      - src/preprocess.py
+      - data/raw/titanic.csv
+    params:
+      - base
+      - preprocess
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python src/train.py --config params.yaml
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+    params:
+      - base
+      - train
+    outs:
+      - models/model.pkl
+
+  evaluate:
+    cmd: python src/evaluate.py --config params.yaml
+    deps:
+      - src/evaluate.py
+      - data/processed/test.csv
+      - models/model.pkl
+    params:
+      - base
+      - evaluate
+    metrics:
+      - results/metrics.json:
+          cache: false
+    plots:
+      - results/confusion_matrix.png:
+          cache: false
+      - results/roc_curve.png:
+          cache: false

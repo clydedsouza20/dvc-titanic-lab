@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+
+# DVC-tracked files (large data/models — tracked by DVC, not Git)
+/data/raw/
+/data/processed/
+/models/
+/results/
+
+# Keep DVC pointer files and config
+!*.dvc
+!.dvc/config
+!.dvc/.gitignore
+
+# OS
+.DS_Store
+Thumbs.db
