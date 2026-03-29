@@ -66,7 +66,7 @@ stages:
           random_state: 42
           log_level: INFO
         train:
-          model_type: random_forest
+          model_type: logistic_regression
           model_path: models/model.pkl
           rf_n_estimators: 100
           rf_max_depth: 8
@@ -75,8 +75,8 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: d8c8cf41439f9b4a80bcecf26556d644
-      size: 1302222
+      md5: fcec07cd81bfdd68d9241a5ca468860f
+      size: 943
   evaluate:
     cmd: python src/evaluate.py --config params.yaml
     deps:
@@ -86,8 +86,8 @@ stages:
       size: 47224
     - path: models/model.pkl
       hash: md5
-      md5: d8c8cf41439f9b4a80bcecf26556d644
-      size: 1302222
+      md5: fcec07cd81bfdd68d9241a5ca468860f
+      size: 943
     - path: src/evaluate.py
       hash: md5
       md5: 056a4e81f8fafdaede1fe86005f1cd95
@@ -104,13 +104,13 @@ stages:
     outs:
     - path: results/confusion_matrix.png
       hash: md5
-      md5: 8b6ae31c28137f27f1936aa97887bb07
-      size: 21195
+      md5: 594d51e89fe937d8f53996e3d1ed09cf
+      size: 21673
     - path: results/metrics.json
       hash: md5
-      md5: 7627778b56d4ac71d5beb88099dfd7d8
-      size: 148
+      md5: 821427b948baefd301ffed82a09e0474
+      size: 154
     - path: results/roc_curve.png
       hash: md5
-      md5: 933fb7f9c1d2ebc69719283232428b33
-      size: 26879
+      md5: 0f84e306a0fd55ca36461c7a93a981fe
+      size: 27301
